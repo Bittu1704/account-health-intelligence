@@ -19,7 +19,7 @@ from .config import Config
 MAD_SCALE = 1.4826
 
 # feature order used by the isolation forest in the paper; kept so results reproduce exactly
-PAPER_IFOREST_ORDER = ["zero", "susp", "port", "disc", "late", "calls", "nps", "nex", "yoy", "act"]
+PAPER_IFOREST_ORDER = ["zero", "susp", "port", "disc", "late", "calls", "nps", "netexp", "yoy", "act"]
 
 
 def _mad(v: np.ndarray) -> float:

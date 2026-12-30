@@ -53,7 +53,7 @@ signals:
   higher_is_better: true
   group: Customer and network experience
   label: Net promoter score
-- name: nex
+- name: netexp
   weight: 0.1
   critical: 45.0
   higher_is_better: true

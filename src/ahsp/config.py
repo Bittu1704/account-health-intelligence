@@ -155,5 +155,5 @@ def default_config() -> Config:
         S("late", 0.10, 0.60, False, "Financial behavior", "Late payments (share)"),
         S("calls", 0.10, 12.0, False, "Customer and network experience", "Care and trouble calls"),
         S("nps", 0.10, -40.0, True, "Customer and network experience", "Net promoter score"),
-        S("nex", 0.10, 45.0, True, "Customer and network experience", "Network experience score"),
+        S("netexp", 0.10, 45.0, True, "Customer and network experience", "Network experience score"),
     ]).validate()

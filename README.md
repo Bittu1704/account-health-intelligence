@@ -66,7 +66,7 @@ from ahsp.scoring import composite, contributions, fit_reference, subscores
 
 config = default_config()
 columns = ["account_id", "week", "yoy", "act", "zero", "susp",
-           "port", "disc", "late", "calls", "nps", "nex"]
+           "port", "disc", "late", "calls", "nps", "netexp"]
 
 # A normal period, used to learn the reference values
 normal = pd.DataFrame([
@@ -128,7 +128,7 @@ least one value in the normal period.
 | `late` | Late payments (share) | Lower | 0.60 | 10% |
 | `calls` | Care and trouble calls | Lower | 12 | 10% |
 | `nps` | Net promoter score | Higher | -40 | 10% |
-| `nex` | Network experience score | Higher | 45 | 10% |
+| `netexp` | Network experience score | Higher | 45 | 10% |
 
 The weights and critical values are starting points, so adjust them to fit your accounts. To change
 them, edit a copy of [`configs/default.yaml`](configs/default.yaml) and load it:
