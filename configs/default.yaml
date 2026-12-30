@@ -1,0 +1,86 @@
+signals:
+- name: yoy
+  weight: 0.15
+  critical: -0.25
+  higher_is_better: true
+  group: Revenue and size
+  label: Year-over-year revenue growth
+- name: act
+  weight: 0.05
+  critical: 0.0
+  higher_is_better: true
+  group: Revenue and size
+  label: New line activations (share)
+- name: zero
+  weight: 0.15
+  critical: 0.5
+  higher_is_better: false
+  group: Early churn indicators
+  label: Zero-usage lines (share)
+- name: susp
+  weight: 0.1
+  critical: 0.1
+  higher_is_better: false
+  group: Early churn indicators
+  label: Suspended lines (share)
+- name: port
+  weight: 0.08
+  critical: 0.05
+  higher_is_better: false
+  group: Early churn indicators
+  label: Port-out requests (share)
+- name: disc
+  weight: 0.07
+  critical: 0.06
+  higher_is_better: false
+  group: Early churn indicators
+  label: Disconnects (share)
+- name: late
+  weight: 0.1
+  critical: 0.6
+  higher_is_better: false
+  group: Financial behavior
+  label: Late payments (share)
+- name: calls
+  weight: 0.1
+  critical: 12.0
+  higher_is_better: false
+  group: Customer and network experience
+  label: Care and trouble calls
+- name: nps
+  weight: 0.1
+  critical: -40.0
+  higher_is_better: true
+  group: Customer and network experience
+  label: Net promoter score
+- name: nex
+  weight: 0.1
+  critical: 45.0
+  higher_is_better: true
+  group: Customer and network experience
+  label: Network experience score
+levels:
+  excellent: 80.0
+  good: 60.0
+  bad: 30.0
+anomaly:
+  robust_signals:
+  - disc
+  - port
+  - zero
+  - susp
+  window: 12
+  min_periods: 8
+  z_threshold: 3.0
+  iforest_estimators: 200
+  iforest_quantile: 0.95
+  require_both: true
+escalation:
+  bad_with_anomaly_to_warning: true
+  warning_to_risky_signals:
+  - disc
+  - port
+  warning_to_risky_consecutive: true
+low_confidence_below: 0.7
+account_col: account_id
+week_col: week

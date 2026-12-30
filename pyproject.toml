@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ahsp"
+version = "0.1.0.dev0"
+description = "Account Health Scoring Pipeline: explainable early warning for B2B account churn"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Bhanuteja Gundlapally" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.23", "pandas>=1.5", "scikit-learn>=1.2", "pyyaml>=6", "scipy>=1.9"]
+keywords = ["customer health", "churn", "early warning", "anomaly detection", "B2B", "telecommunications"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.30", "altair>=5"]
+text = ["sentence-transformers>=2.2"]
+llm = ["anthropic>=0.30", "openai>=1.0"]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
