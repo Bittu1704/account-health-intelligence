@@ -11,8 +11,8 @@ The default setup is for B2B telecom. You can edit the signals, weights and limi
 
 The Python package is called `ahsp`, short for Account Health Scoring Pipeline.
 
-> **Status: work in progress.** You can score accounts, flag unusual weeks and get a
-> health level for each account today.
+> **Status: work in progress.** You can score accounts, flag unusual weeks, get a
+> health level and print an account card that explains it.
 > See [What works today](#what-works-today) for what is ready and what is planned.
 
 ## How it works
@@ -153,6 +153,34 @@ print(scorer.latest(scored)[["account_id", "H", "confidence", "level"]])
 The result lists the most urgent accounts first. The check against an account's own past needs at
 least 8 earlier weeks of data for that account.
 
+To see why an account has its level, print its account card:
+
+```python
+from ahsp import account_card, watch_list
+
+latest = scorer.latest(scored)
+print(watch_list(latest))
+print(account_card(scored, latest.iloc[0]["account_id"]).to_text())
+```
+
+A card looks like this. The data behind it is synthetic:
+
+```
+Account A00  |  week 29
+Level: Risky   Score: 9.7/100   Change over 4 weeks: -89.1
+Data confidence: 100%
+Main drivers:
+  - Zero-usage lines (share): sub-score 10, costs 13.5 points
+  - Year-over-year revenue growth: sub-score 13, costs 13.1 points
+  - Net promoter score: sub-score 6, costs 9.4 points
+Anomaly: sudden change in Zero-usage lines (share), Suspended lines (share), Port-out requests (share), Disconnects (share)
+Suggested action: Immediate executive outreach; disconnect or port-out activity detected.
+```
+
+The watch list shows only accounts at Bad or worse. If you have a table with `account_id` and monthly
+revenue in a column named `mrc`, use `watch_list(latest, accounts)` to put the accounts with the most
+revenue first within each level.
+
 ## What works today
 
 | Part | Status |
@@ -161,8 +189,9 @@ least 8 earlier weeks of data for that account.
 | Input data checks | Ready |
 | Signal scores, health score, confidence and points lost per signal | Ready |
 | Anomaly detection, health levels and escalation, full pipeline | Ready |
-| Account cards | Planned next |
-| Synthetic data generator, evaluation and command line | Planned |
+| Account cards, watch list and summary by level | Ready |
+| Synthetic data generator | Planned next |
+| Evaluation and command line | Planned |
 
 ## Project layout
 
@@ -174,6 +203,7 @@ src/ahsp/scoring.py            signal scores, health score, confidence and point
 src/ahsp/anomaly.py            unusual week detection
 src/ahsp/escalation.py         health levels and escalation rules
 src/ahsp/pipeline.py           runs all the steps together
+src/ahsp/explain.py            account cards, watch list and summary by level
 tests/                         automated tests
 ```
 

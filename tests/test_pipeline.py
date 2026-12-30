@@ -1,7 +1,6 @@
-# The other tests for this file need modules that do not exist yet:
-#   test_outputs_present_and_bounded, test_risky_only_via_escalation and
-#   test_missing_signals_lower_confidence need the synthetic data generator.
-#   test_latest_and_card needs the generator and the account cards.
+# The other tests for this file need the synthetic data generator, which does not exist yet:
+#   test_outputs_present_and_bounded, test_risky_only_via_escalation,
+#   test_missing_signals_lower_confidence and test_latest_and_card.
 import pandas as pd
 
 from ahsp.config import default_config
